@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f7f5ee">
+    <title>Offcut — Daily cutting game</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand"><i class="mark" aria-hidden="true"></i>Offcut</div>
+        <div class="nav">
+          <span class="date" id="date"></span>
+          <button class="help" id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
+          <button class="help" id="help">ⓘ  How to play</button>
+        </div>
+      </header>
+      <main>
+        <div class="top">
+          <div class="modes" role="group" aria-label="Game mode">
+            <button id="daily" aria-pressed="true">Daily challenge</button>
+            <button id="practice" aria-pressed="false">Practice</button>
+          </div>
+          <div class="steps" id="steps" aria-label="Round progress">
+          </div>
+        </div>
+        <section class="game">
+          <div class="side" aria-live="polite">
+            <span class="micro round" id="round"></span>
+            <h1 id="title"></h1>
+            <div class="number" id="number">
+            </div>
+            <p class="copy" id="copy"></p>
+            <div class="action">
+              <button class="primary" id="go"></button>
+              <button class="minor" id="alternate">Reset aim</button>
+            </div>
+          </div>
+          <div class="stage">
+            <div class="boardtop micro">
+              <span id="spec"></span>
+              <span id="tally">0 pts</span>
+            </div>
+            <canvas tabindex="0" aria-label="Cutting board. Drag to draw a line, or use arrow keys to move it and Q or E to rotate."></canvas>
+            <div class="boardbottom micro">
+              <span id="item"></span>
+              <span class="hint" id="hint">↗  Drag to aim your cut</span>
+            </div>
+          </div>
+        </section>
+        <details id="recap" hidden>
+          <summary>Round breakdown</summary>
+          <ol id="scores"></ol>
+        </details>
+        <div class="guide">
+          <div class="step">
+            <span class="icon" aria-hidden="true">◴</span>
+            <div><b>Eye the target</b>
+              <p>Estimate a share of the whole.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="icon" aria-hidden="true">✂</span>
+            <div><b>Line up your cut</b>
+              <p>Drag across the object to aim.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="icon" aria-hidden="true">◎</span>
+            <div><b>Score by precision</b>
+              <p>The closer you cut, the more points.</p>
+            </div>
+          </div>
+        </div>
+        <div class="foot">
+          <span>Offcut / Daily edition</span>
+          <span>5 cuts · 500 points</span>
+        </div>
+      </main>
+    </div>
+    <dialog id="modal" aria-labelledby="mt">
+      <h2 id="mt"></h2>
+      <div id="instructions">
+        <p>Drag across the mat to aim. You can redraw until you choose <b>Make the cut</b>. The smaller piece should match the target percentage.</p>
+        <p>Daily gives everyone the same five objects for their local date. Practice deals fresh sets from the whole collection.</p>
+        <p>Each percentage point away costs four points. Play all five objects for a score out of 500.</p>
+        <p><b>Keyboard</b> · Focus the mat, move the line with the arrow keys and rotate with Q or E. Press Enter on the board to cut or advance.</p>
+      </div>
+      <p id="share-text" class="share-text" hidden></p>
+      <button class="primary" id="close">Got it</button>
+    </dialog>
+  </body>
+</html>
