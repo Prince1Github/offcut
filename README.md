@@ -1,5 +1,7 @@
 # Offcut
 
+[Play Offcut on GitHub Pages](https://prince1github.github.io/offcut/)
+
 A five-round daily estimation game with fifteen illustrated objects and unlimited practice sets. Drag a straight line across an illustrated object and try to cut off the requested share. Each round awards up to 100 points based on the area of the smaller piece.
 
 ## Run locally
